@@ -1,0 +1,20 @@
+# Gold Mine 15 · TH13 · native rework
+
+**What changed:** rebuilt the hoist around paired pulley drums and different near/far belts, recessed the ore throat instead of leaving a flat orange ramp, re-profiled the split slate supports, and replaced the squared-off cart with a flared hollow tray and a clearer undercarriage.
+
+## Integration
+- `gold-mine-15.js`: `createGoldMine15(THREE, { detail: true, batch: true })` returns the static full-detail mine. 1 unit = 1 tile, placement 3 × 3 at ground-center origin, Y up, +Z front. Actual occupied render envelope is about 2.46 × 2.01 × 2.74 tiles (W × H × D). Use `batch: false` to preserve the individual named meshes while editing; use `detail: false` for the lower-detail equivalent. No animation or upgrade-state logic is inferred. In a village with multiple mines, build one template per detail level and clone it so the clones share buffers and materials.
+- `preview.html`: native side-by-side with viewing angles, a hoist close-up, and the Classic terrain view. Run `npm ci`, then `python3 -m http.server 8000`, and open `http://localhost:8000/preview.html`. `preview-standalone.html` runs directly in a WebGL browser after extracting the archive. The public image needs internet access in the viewer; the included PNG comparison can be opened offline.
+- `gold-mine-15-comparison.png`, `gold-mine-15-hoist-inspection.png`, and `gold-mine-15-classic.png` are actual WebGL captures. `original-submission.png` is the superseded preview rather than an alternate asset.
+- `node verify.js` checks mounting, the authored 3 × 3 envelope, and topology parity between batched and unbatched assets. On the included model, detail modes have 25,056 / 13,940 triangles. Part instancing and static mesh batches reduce renderable meshes to 63 / 59 without changing the occupied envelope or source geometry.
+
+## Mesh and finish
+- **Slate base:** four two-tier tapered feet from chamfered octagonal sections; lower near faces roughly slate blue (`#475369`), warmer far front gray-purple (`#616175`), deep iron grooves. Near front brass plate leans forward, and the far plate is mostly behind the bin; both plates are mounted to the actual inclined stone surfaces.
+- **Hoist:** two X-axis pulley shafts between shaped black cast-metal link arms. Whole assembly sits around Y 1.35–1.95. Dark drum forms, helical rope texture modeled as tubes, hand-shaped side rings and gold crown teeth, lavender rim and two parallel brass tracks. The top slats roll visually over the front lower drum; the rendition is static.
+- **Throat and carts:** darkened brown guide channel under the winch, layered amber ore vein, individual gold chunks, lower timber ties and rails, hollow beveled pewter tray on blue-gray wheels, and a four-post timber bin next to it. The bright vein and general wear are from procedural shapes and materials, not extracted game textures.
+
+## Remaining differences
+- The exact rope winding count, rope wear, and painted balance between the lavender and brass edges can’t be resolved from the public image alone. The shapes are reconstructed, not copied.
+- Ore placement and glints are intentionally irregular; individual nugget positions and the reference’s warm painted reflections on the floor don’t match exactly. The rear is a plausible continuation of the visible support framing, not a verified view.
+
+Exact-level [216 × 186 reference](https://cdn.jsdelivr.net/npm/clash-of-clans-data@0.16.0/images/home/resource-buildings/gold-mine/normal/level-15.png). The [Fandom mirror](https://static.wikia.nocookie.net/clashofclans/images/8/8c/Gold_Mine15.png/revision/latest) serves the same native angle. [GiBiArena](https://gibiarena.com/en/clash-of-clans/upgrades/gold-mine) and [Goblins Farm](https://goblinsfarm.com/wiki/buildings/gold-mine.html) show smaller crops of the same angle; they don’t verify the rear. [Supercell’s collector release notes](https://supercell.com/en/games/clashofclans/blog/release-notes/clashofclans-december-2021/) confirm the level.

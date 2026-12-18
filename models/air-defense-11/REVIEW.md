@@ -1,0 +1,6 @@
+# Air Defense 11 · TH13
+- [Exact TH13 tier and 3×3 occupancy](https://clashmasters.app/items/buildings/air-defense/?level=11&th=13). [Native exact-level art, 165×225](https://cdn.jsdelivr.net/npm/clash-of-clans-data@0.16.0/images/home/defenses/air-defense/normal/level-11.png). This is a static, nonfunctional recreation of the stylized in-game prop.
+- `createAirDefense11(THREE,{detail:true})`, Y up, centered ground origin, +Z front, one tile per unit. Visible geometry about 2.09 × 2.18 tiles, 2.70 high. 7,448 triangles detailed and 4,984 reduced.
+- Four banded black/gold forms fan from the thick teal collar. Distinguishing Level 11 base: ice caps, dark sloping rails, gold cuffs, purple bridge, and mint-green heel accents. Colors: #262C36 coal, #454457 gray-purple rail, #D99D22 and #FBC02A gold, #245C69 teal, #A6DDF8 ice.
+- **Differences:** collar facets, gold bands, and ice highlights are cleaner than the source; rail bevels, base hardware and the slight spacing/asymmetry of the four tips differ. Rear and underside not visible in the reference. No firing or effects included.
+- `npm ci`, then `python3 -m http.server 8000` and open `preview.html`. `node verify.js` checks both detail settings, occupancy, ground and four-member visual structure. Both the white comparison and Classic Village context are real WebGL captures.
